@@ -28,8 +28,3 @@ Trained with `MSELoss`, `Adam (lr=1e-3)` for 50 epochs across batch sizes `16`, 
 | ANN2 | 0.0403 / 0.1536 | 0.0448 / 0.1641 | 0.0595 / 0.1999 |
 | ANN3 | 0.0475 / 0.1497 | 0.0430 / 0.1431 | 0.0738 / 0.2067 |
 | ANN4 | 0.0098 / 0.0490 | **0.0079 / 0.0433** | 0.0271 / 0.1335 |
-
-## Post-Submission Fixes
-
-- Replaced `torch.tensor(y_train, ...)` / `torch.tensor(y_test, ...)` with `.detach().clone().float()` to eliminate PyTorch copy-construct warnings.
-- Corrected the conceptual explanation for why `ReLU` (`[0, ∞)`) and `Softmax` (`(0, 1)`, summing to 1) should not be used for unbounded regression outputs.

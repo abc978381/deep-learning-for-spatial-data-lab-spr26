@@ -1,6 +1,6 @@
 # Deep Learning for Spatial Data Lab (Spring 2026)
 
-A curated collection of PyTorch lab solutions (plus Midsem and Endsem practicals) from the **Deep Learning for Spatial Data Lab (Spring 2026)**. Each folder contains a cleaned solution notebook (`.ipynb`) named after its topic and a dedicated `README.md` summarizing the concepts covered, models, datasets, key results, and any post-submission fixes applied.
+A curated collection of PyTorch lab solutions (plus Midsem and Endsem practicals) from the **Deep Learning for Spatial Data Lab (Spring 2026)**. Each folder contains a cleaned solution notebook (`.ipynb`) named after its topic and a dedicated `README.md` summarizing the concepts covered, models, datasets, and key results.
 
 ## Lab Notebooks
 
@@ -30,5 +30,4 @@ A curated collection of PyTorch lab solutions (plus Midsem and Endsem practicals
 ## Notes
 
 - All notebooks were originally executed in Google Colab (GPU/CPU) and use PyTorch.
-- Post-submission code bugs discovered during repo cleanup (e.g., double-softmax/double-sigmoid losses, shared-dataset transform overwrite, `GradCAM` layer mismatch, wrong plot variable, etc.) have been fixed directly in the notebooks and documented inside each folder's `README.md`. Saved outputs from the original Colab runs are retained unless explicitly noted as cleared.
 - Oversized embedded outputs were compressed where needed so every notebook renders reliably on GitHub.

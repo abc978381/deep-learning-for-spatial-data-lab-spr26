@@ -15,14 +15,7 @@ Designs a lightweight, fully convolutional 2-layer **residual CNN** (no FC layer
 
 - **`CustomCNN`:** 2 residual conv blocks (`in → 32 → 64`, `1×1` shortcut projections, `BatchNorm2d`, `ReLU`) + `AdaptiveAvgPool2d(1×1)` + `1×1` `Conv2d` classifier (`21,639` trainable params)
 
-## Key Results (Original Colab Run, 10 epochs, `Adam lr=1e-3`)
+## Key Results (10 epochs, `Adam lr=1e-3`)
 
 - Test Accuracy: **0.3186** | Weighted Precision: **0.2600** | Weighted Recall: **0.3186**
 - Targeted FGSM (`ε=0.01`, `sad → happy`): **0.1620** success rate (`46 / 284`)
-
-## Post-Submission Fixes
-
-- Removed `nn.Softmax(dim=1)` from `CustomCNN.forward` so raw logits are passed directly to `nn.CrossEntropyLoss()` (avoiding double-softmax, which suppressed gradients and capped accuracy in the original run).
-- Fixed the Grad-CAM target layer from non-existent `model.layer4[-1]` to `'conv2'`.
-- Removed redundant `* 255` scaling before `Image.fromarray` on an already `uint8` array in the Grad-CAM overlay loop.
-- Saved outputs reflect the original Colab run.

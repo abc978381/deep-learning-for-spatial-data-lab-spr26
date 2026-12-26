@@ -33,8 +33,3 @@ Investigates spatiotemporal video modeling on a 10-class UCF101 subset: reproduc
 
 - Zero-shot: Clean `30.7%` | Reverse `34.7%` (`+4.0%`) | Shuffle `32.0%` (`+1.3%`) | Speed2x `28.0%` (`-2.7%`) | Static `25.3%` (`-5.3%`)
 - Frozen-backbone fine-tuning (5 epochs, `5,130 / 33.17M` trainable params): **98.67%** test accuracy (vs. `41.33%` for 15-epoch C3D baseline)
-
-## Post-Submission Fixes
-
-- Corrected the final bar-chart print label for C3D from `20 epochs` to `15 epochs` (matching `EPOCHS_1A = 15`).
-- Updated the R3D-18 temporal corruption discussion cell so it accurately matches the printed table (`reverse` highest at 34.7%, `shuffle` 32.0%, `speed2x` smallest drop at -2.7%, `static` largest drop at -5.3%).

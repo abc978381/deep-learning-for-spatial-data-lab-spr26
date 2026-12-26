@@ -19,8 +19,3 @@ Fine-tunes a pretrained Ultralytics **YOLOv8n** (`yolov8n.pt`) object detector o
 | Model C (`freeze=0`, full fine-tuning) | **0.6566** | 0.4851 | 18.26 |
 
 Includes combined train/val loss convergence curves, prediction visualizations for all three models, and written analysis of freezing effects and failure cases (misclassification, poor localization, missed detections).
-
-## Post-Submission Fixes
-
-- Clarified the COCO128 annotation format description (Ultralytics consumes normalized per-image `.txt` YOLO labels via `coco128.yaml`, derived from COCO JSON annotations).
-- Fixed minor typos in the comparative analysis markdown cell.

@@ -28,8 +28,3 @@ Trained with `CrossEntropyLoss`, `Adam (lr=1e-3)`, batch size `64`, up to `10` e
 | Variant 2 (`CNN3`, +Dropout 0.6) | 10 | 0.7014 | 0.7075 | 0.7014 | 0.7020 |
 
 Confusion matrix analysis highlights **cat** and **dog** as the most frequently confused classes.
-
-## Post-Submission Fixes
-
-- Fixed `print(model)` to `print(model2)` and `print(model3)` in the Variant 1 and Variant 2 inspection cells (cleared those stale print outputs).
-- Passed `dropout_prob` into `nn.Dropout(dropout_prob)` in `CNN3.__init__` instead of hardcoding `0.6`.

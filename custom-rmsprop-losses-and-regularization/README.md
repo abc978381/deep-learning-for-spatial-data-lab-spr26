@@ -27,8 +27,3 @@ Implements core regression training components from scratch in PyTorch — inclu
 | Model 2 | Custom RMSProp (RMSE + L1=0.01) | 0.4486 | 0.4107 | 0.6408 | 0.4620 | 0.6894 |
 | Model 3 | Custom RMSProp (MSE + L1=0.01 + L2=0.01) | 0.4585 | 0.4269 | 0.6533 | 0.4657 | 0.6772 |
 | Model 4 | PyTorch `optim.RMSprop` (MSE + L2=0.01) | **0.3910** | **0.3550** | **0.5959** | **0.4268** | **0.7315** |
-
-## Post-Submission Fixes
-
-- Corrected a stale comment in the dataset-loading cell (digits → California Housing).
-- Updated `RMSPropOptimizer` to store running squared gradients in PyTorch's standard `self.state[p]` dictionary instead of keying by `id(p)`, and aligned `zero_grad(set_to_none=False)` with `Optimizer.zero_grad`.

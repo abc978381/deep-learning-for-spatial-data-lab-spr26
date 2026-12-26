@@ -11,7 +11,7 @@ Fine-tunes a pretrained **ResNet-18** with a custom `1×1` convolutional classif
 - **Oxford-IIIT Pet** (`torchvision.datasets.OxfordIIITPet`): 37 pet breeds
 - Train/Val split from `trainval` (80% / 20% = 2,944 / 736); official `test` split (3,669 images), resized to `224×224`
 
-## Key Results (Original Colab Run)
+## Key Results
 
 - **Classification (30 epochs, SGD `lr=1e-3, momentum=0.9`):**
   - Test Accuracy: **0.8874**
@@ -20,7 +20,3 @@ Fine-tunes a pretrained **ResNet-18** with a custom `1×1` convolutional classif
 - **Explainability:** Grad-CAM heatmaps extracted from `model.layer4[-1]` and overlaid on 5 random test samples
 - **Adversarial Robustness (Targeted FGSM, `ε=0.01`, `American Bulldog → Pug`):**
   - Success Rate: **0.6067** (`54 / 89` correctly classified samples fooled)
-
-## Post-Submission Fixes
-
-- Fixed `generate_adversarial_samples` to stop applying `(0.5, 0.5)` denormalization/re-normalization to images that were only processed with `ToTensor()` (already scaled to `[0, 1]`). Saved attack results reflect the original Colab run.

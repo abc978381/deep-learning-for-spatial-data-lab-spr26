@@ -14,9 +14,3 @@ Covers foundational PyTorch tensor mechanics, implicit broadcasting, masked redu
 - Implicit bias broadcasting in `Y = X @ W + b` and scalar loss construction `L = sum(Y^2)`
 - Explaining gradient reduction along the batch dimension for biases and shape mismatches with `W.T`
 - Identifying how `.detach()` breaks backpropagation and determining tensor and gradient shapes manually
-
-## Post-Submission Fixes
-
-- Replaced uninitialized `torch.BoolTensor(6, 10)` with `torch.randint(0, 2, (6, 10), dtype=torch.float32)`.
-- Fixed the masked reduction from `X + mask` to numerically stable masked mean `(X * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-8)`.
-- Cleared outputs for the two modified cells.

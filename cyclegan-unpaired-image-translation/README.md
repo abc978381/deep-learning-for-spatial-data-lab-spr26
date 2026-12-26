@@ -23,7 +23,3 @@ Implements **CycleGAN** in PyTorch for unpaired **Summer ↔ Winter** landscape 
 - Final Epoch 50 Losses — `G: 2.4120 | D_A: 0.1933 | D_B: 0.1842`
 - **Mean Cycle Consistency L1 Error (20 test batches):** Domain A: **0.0922** | Domain B: **0.0977**
 - Includes side-by-side `Real | Translated | Reconstructed` visual grids, loss curves, and discussion of strengths and failure modes
-
-## Post-Submission Fixes
-
-- Reduced DataLoader `num_workers` from `4` to `2` to match Colab's recommended worker count and remove runtime warnings.

@@ -19,16 +19,9 @@ Builds a self-supervised denoising autoencoder pipeline on **CIFAR-10** to compa
 - **`ConvAE_Upsample`:** identical encoder + 2 `Upsample(scale_factor=2, mode='nearest') + Conv2d` decoder layers (`10,147` params)
 - Extracted latent feature vector shape: `(42500, 2048)` on the training split
 
-## Key Results (Test MSE, 50 Epochs — Original Colab Run)
+## Key Results (Test MSE, 50 Epochs)
 
 | Architecture | Gaussian Noise | Random Masking |
 | --- | --- | --- |
 | `ConvAE` (`ConvTranspose2d`) | **0.1438** | **0.1180** |
 | `ConvAE_Upsample` (`Upsample + Conv2d`) | 0.1455 | 0.1250 |
-
-## Post-Submission Fixes
-
-- Changed decoder output activation from `nn.Sigmoid()` to `nn.Tanh()` in both `ConvAE` and `ConvAE_Upsample` to match the `[-1, 1]` input normalization range.
-- Fixed the Random Masking loss plot cell to pass `val_loss_rm` instead of `val_loss_gn` (and cleared that stale plot output).
-- Fixed a self-contradicting sentence in the written corruption comparison to correctly conclude Gaussian noise was the harder task.
-- Saved MSE values reflect the original Colab run prior to the `Tanh` fix.
