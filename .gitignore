@@ -1,0 +1,22 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Datasets & Checkpoints
+data/
+datasets/
+runs/
+ucf_subset/
+UCF101_subset/
+summer2winter_yosemite/
+*.zip
+*.tar.gz
+*.pt
+*.pth
+*.ckpt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
